@@ -1,12 +1,14 @@
 package com.example.SpringProject.controller;
 
-import com.example.SpringProject.entity.User;
-
-import java.time.LocalDateTime;
+import com.example.SpringProject.dto.UserRequestDTO;
+import com.example.SpringProject.dto.UserResponseDTO;
+import org.springframework.http.ResponseEntity;
+import java.util.List;
 
 public interface UserController {
-    User createUser(String name, String email, Integer age, LocalDateTime created_at);
-    User readUser(Long id);
-    void updateUser(Long id, Integer age);
-    void deleteUser(Long id);
+    ResponseEntity<UserResponseDTO> createUser(UserRequestDTO userRequestDTO);
+    ResponseEntity<UserResponseDTO> getUserById(Long id);
+    ResponseEntity<List<UserResponseDTO>> getAllUsers();
+    ResponseEntity<UserResponseDTO> updateUser(Long id, UserRequestDTO userRequestDTO);
+    ResponseEntity<Void> deleteUser(Long id);
 }

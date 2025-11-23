@@ -1,31 +1,53 @@
 package com.example.SpringProject.controller;
 
-import com.example.SpringProject.entity.User;
+import com.example.SpringProject.dto.UserRequestDTO;
+import com.example.SpringProject.dto.UserResponseDTO;
 import com.example.SpringProject.service.UserService;
-import com.example.SpringProject.service.UserServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
+import java.util.List;
 
-public class UserControllerImpl implements UserController{
-    private final UserService userService = new UserServiceImpl();
+@RestController
+@RequestMapping("/api/users")
+public class UserControllerImpl implements UserController {
 
-    @Override
-    public User createUser(String name, String email, Integer age, LocalDateTime created_at) {
-        return userService.createUser(name, email, age, created_at);
+    private final UserService userService;
+
+    @Autowired
+    public UserControllerImpl(UserService userService) {
+        this.userService = userService;
     }
 
-    @Override
-    public User readUser(Long id) {
-        return userService.readUser(id);
+    @PostMapping
+    public ResponseEntity<UserResponseDTO> createUser(@RequestBody UserRequestDTO userRequestDTO) {
+        UserResponseDTO createdUser = userService.createUser(userRequestDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
     }
 
-    @Override
-    public void updateUser(Long id, Integer age) {
-        userService.updateUser(id, age);
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id) {
+        UserResponseDTO user = userService.getUserById(id);
+        return ResponseEntity.ok(user);
     }
 
-    @Override
-    public void deleteUser(Long id) {
+    @GetMapping
+    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
+        List<UserResponseDTO> users = userService.getAllUsers();
+        return ResponseEntity.ok(users);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> updateUser(@PathVariable Long id, @RequestBody UserRequestDTO userRequestDTO) {
+        UserResponseDTO updatedUser = userService.updateUser(id, userRequestDTO);
+        return ResponseEntity.ok(updatedUser);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 }

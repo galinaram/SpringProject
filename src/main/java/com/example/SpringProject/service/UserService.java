@@ -1,12 +1,13 @@
 package com.example.SpringProject.service;
 
-import com.example.SpringProject.entity.User;
-
-import java.time.LocalDateTime;
+import com.example.SpringProject.dto.UserRequestDTO;
+import com.example.SpringProject.dto.UserResponseDTO;
+import java.util.List;
 
 public interface UserService {
-    User createUser(String name, String email, Integer age, LocalDateTime created_at);
-    User readUser(Long id);
-    void updateUser(Long id, Integer age);
+    UserResponseDTO createUser(UserRequestDTO userRequestDTO);
+    UserResponseDTO getUserById(Long id);
+    List<UserResponseDTO> getAllUsers();
+    UserResponseDTO updateUser(Long id, UserRequestDTO userRequestDTO);
     void deleteUser(Long id);
 }
